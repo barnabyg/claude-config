@@ -50,6 +50,7 @@ State which branch was pushed. Describe work as shipped or available from a norm
 
 ## Parallel agents and Git worktrees
 
+- **Multi-ticket work:** for two or more tickets, issues or review findings in one repository, follow the `batch` skill. One orchestrator session runs subagents in parallel, integrates their work on one branch and opens one PR per batch, so CI runs once per batch instead of once per ticket.
 - Give each concurrent write-capable agent or task its own branch-backed worktree, created from an explicit base ref. Read-only agents may share a checkout. Keep all edits, builds, tests, and Git operations inside the assigned worktree.
 - Worktrees isolate files, not host resources. Namespace collision-prone ports, databases, temporary paths, build outputs, and container/Compose resources per worktree; serialize commands when safe isolation is unavailable.
 - Integrate completed branches in one designated worktree. Apply the verification policy above; integration does **not** independently require a redundant full local suite when CI provides the required coverage. Never modify or remove another agent's active worktree.
