@@ -13,3 +13,7 @@
 !/skills/*/*.md
 # Installed and updated by the hf tooling, not maintained here.
 /skills/hf-cli/
+
+# Machine-local junctions into bhg-skills.
+/skills/project-hygiene/
+/skills/setup-project-hygiene/
